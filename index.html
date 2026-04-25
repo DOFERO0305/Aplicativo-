@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Online Hub | Aprenda a Ganhar Dinheiro na Internet</title>
+    <style>
+        /* ==================== Variáveis e Reset ==================== */
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #10b981; /* Verde esmeralda */
+            --primary-hover: #059669;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px; /* Espaço para o menu mobile */
+        }
+
+        /* ==================== Navegação ==================== */
+        nav {
+            background-color: var(--surface-color);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-btn i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+        }
+
+        /* ==================== Layout Principal ==================== */
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 {
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        /* ==================== Componentes UI ==================== */
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+        }
+
+        /* ==================== Ferramentas e Inputs ==================== */
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+        }
+
+        .result-box {
+            background-color: var(--bg-color);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Checklists */
+        .task-item {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .task-item input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+        }
+
+        /* ==================== Monetização ==================== */
+        .ad-space {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed var(--text-muted);
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .sponsor-card {
+            background: linear-gradient(45deg, #1e293b, #0f172a);
+            border: 2px solid var(--primary-color);
+            text-align: center;
+        }
+
+        /* ==================== Desktop Media Query ==================== */
+        @media (min-width: 768px) {
+            nav {
+                position: sticky;
+                top: 0;
+                bottom: auto;
+                border-top: none;
+                border-bottom: 1px solid var(--border-color);
+                justify-content: center;
+                gap: 40px;
+            }
+            body { padding-bottom: 0; padding-top: 20px; }
+            .btn { width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button class="nav-btn active" onclick="navigate('home')">🏠<span>Início</span></button>
+        <button class="nav-btn" onclick="navigate('formas')">💡<span>Formas</span></button>
+        <button class="nav-btn" onclick="navigate('ferramentas')">🛠️<span>Ferramentas</span></button>
+        <button class="nav-btn" onclick="navigate('plano')">📅<span>Plano</span></button>
+        <button class="nav-btn" onclick="navigate('recursos')">📚<span>Recursos</span></button>
+    </nav>
+
+    <main>
+        <section id="home" class="active">
+            <div class="card" style="text-align: center; padding: 40px 20px;">
+                <h1>Money Online Hub 🚀</h1>
+                <p style="font-size: 1.2em; color: var(--text-main);">Construa sua renda na internet com métodos reais.</p>
+                <p>Sem fórmulas mágicas. Apenas trabalho focado, estratégia e consistência. O sucesso digital é um projeto de construção contínua.</p>
+                <button class="btn" onclick="navigate('formas')">Começar Agora</button>
+            </div>
+
+            <div class="card sponsor-card">
+                <h3>📚 Acelere seus Resultados</h3>
+                <p>Conheça metodologias completas para escalar seus projetos digitais e criar estruturas lucrativas do zero.</p>
+                <a href="#" class="btn">Conhecer Método (Link Afiliado)</a>
+            </div>
+
+            <div class="ad-space">
+                Espaço Reservado para Anúncio (Ex: Google AdSense / Banner)
+            </div>
+        </section>
+
+        <section id="formas">
+            <h2>Formas Validadas de Ganhar Dinheiro</h2>
+            <p>Trabalhos reais que exigem dedicação, mas oferecem escala e flexibilidade.</p>
+
+            <div class="card">
+                <h3>1. Freelancing (Prestação de Serviços) 💻</h3>
+                <p><strong>O que é:</strong> Vender suas habilidades (escrita, design, programação) para clientes globalmente.</p>
+                <p><strong>Passo a passo:</strong></p>
+                <ul>
+                    <li>1. Cadastre-se na Workana ou Fiverr.</li>
+                    <li>2. Crie um portfólio (mesmo com projetos fictícios).</li>
+                    <li>3. Envie propostas personalizadas todos os dias.</li>
+                </ul>
+                <p>💡 <em>Dica:</em> Comece cobrando menos para conseguir as primeiras avaliações (prova social).</p>
+                <a href="https://www.workana.com" target="_blank" class="btn">Explorar Workana</a>
+            </div>
+
+            <div class="card">
+                <h3>2. Marketing de Afiliados 🔗</h3>
+                <p><strong>O que é:</strong> Indicar produtos de terceiros e ganhar comissões por cada venda realizada através do seu link.</p>
+                <p><strong>Passo a passo:</strong></p>
+                <ul>
+                    <li>1. Escolha um nicho que você domina.</li>
+                    <li>2. Afilie-se a produtos na Hotmart, Monetizze ou Amazon.</li>
+                    <li>3. Crie conteúdo gerando tráfego orgânico para o link.</li>
+                </ul>
+                <a href="https://www.hotmart.com" target="_blank" class="btn">Plataformas de Afiliados</a>
+            </div>
+
+            <div class="card">
+                <h3>3. Criação e Agregação de Conteúdo 📝</h3>
+                <p><strong>O que é:</strong> Construir audiência através de blogs, canais no YouTube ou portais de notícias/nichos para monetizar com anúncios (AdSense) ou parcerias.</p>
+                <p>💡 <em>Dica:</em> Portais de notícias regionais ou agregadores de conteúdo têm alto potencial de tráfego orgânico recorrente.</p>
+            </div>
+            
+            <div class="ad-space">Espaço Reservado para Anúncio Native Ad</div>
+        </section>
+
+        <section id="ferramentas">
+            <h2>Ferramentas Práticas</h2>
+            
+            <div class="card">
+                <h3>🧮 Calculadora de Ganhos Freelance</h3>
+                <p>Estime seu faturamento mensal com base na sua hora de trabalho.</p>
+                <label>Valor da sua hora (R$):</label>
+                <input type="number" id="valorHora" placeholder="Ex: 50">
+                <label>Horas trabalhadas por dia:</label>
+                <input type="number" id="horasDia" placeholder="Ex: 4">
+                <button class="btn" onclick="calcularGanhos()">Calcular</button>
+                <div id="resultadoCalc" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="card">
+                <h3>🎲 Gerador de Ideias de Negócios</h3>
+                <p>Sem ideias do que fazer? Gere uma sugestão de serviço demandado.</p>
+                <button class="btn" onclick="gerarIdeia()">Gerar Ideia Aleatória</button>
+                <div id="resultadoIdeia" class="result-box" style="display: none;"></div>
+            </div>
+        </section>
+
+        <section id="plano">
+            <h2>Plano de Ação Diário</h2>
+            <p>A consistência vence o talento. Siga este checklist diário para estruturar seu negócio online (salvo apenas nesta sessão).</p>
+
+            <div class="card">
+                <h3>Manhã: Preparação e Estudo ☀️</h3>
+                <div class="task-item">
+                    <input type="checkbox" id="task1">
+                    <label for="task1">Consumir 45 min de conteúdo técnico (Código, Marketing, Vendas).</label>
+                </div>
+                <div class="task-item">
+                    <input type="checkbox" id="task2">
+                    <label for="task2">Revisar metas e definir a tarefa principal do dia.</label>
+                </div>
+
+                <h3 style="margin-top: 20px;">Tarde: Execução e Escala 🚀</h3>
+                <div class="task-item">
+                    <input type="checkbox" id="task3">
+                    <label for="task3">Trabalho focado: 2 horas de criação (código, artigos, artes).</label>
+                </div>
+                <div class="task-item">
+                    <input type="checkbox" id="task4">
+                    <label for="task4">Prospectar 5 novos clientes ou publicar novo link de afiliado.</label>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Noite: Análise 🌙</h3>
+                <div class="task-item">
+                    <input type="checkbox" id="task5">
+                    <label for="task5">Verificar métricas (acessos, cliques, e-mails respondidos).</label>
+                </div>
+            </div>
+            
+            <div class="ad-space">Espaço Reservado para Anúncio</div>
+        </section>
+
+        <section id="recursos">
+            <h2>Recursos e Segurança</h2>
+            
+            <div class="card">
+                <h3>🛡️ Regras de Segurança Online</h3>
+                <ul>
+                    <li style="margin-bottom: 10px;"><strong>Nunca pague para trabalhar:</strong> Se uma empresa pede taxa de "cadastro" ou "treinamento", é golpe.</li>
+                    <li style="margin-bottom: 10px;"><strong>Cuidado com promessas de ROI absurdo:</strong> Multiplicar dinheiro da noite para o dia geralmente esconde esquemas Ponzi.</li>
+                    <li><strong>Mantenha comunicação nas plataformas:</strong> Se está na Workana/Fiverr, não aceite receber pagamentos por fora no início.</li>
+                </ul>
+            </div>
+
+            <div class="card sponsor-card">
+                <h3>Domine a Criação de Plataformas</h3>
+                <p>Descubra como criar portais escaláveis, automatizar a busca por conteúdos e monetizar audiências com estratégias testadas.</p>
+                <a href="#" class="btn">Saiba mais sobre Nossos Treinamentos</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Sistema de Navegação (SPA)
+        function navigate(sectionId) {
+            // Oculta todas as seções
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Remove 'active' de todos os botões
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Ativa a seção e o botão clicado
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Calculadora de Ganhos
+        function calcularGanhos() {
+            const valor = parseFloat(document.getElementById('valorHora').value);
+            const horas = parseFloat(document.getElementById('horasDia').value);
+            const box = document.getElementById('resultadoCalc');
+
+            if (isNaN(valor) || isNaN(horas)) {
+                box.innerHTML = "⚠️ Por favor, insira valores válidos.";
+                box.style.display = 'block';
+                return;
+            }
+
+            // Considerando 22 dias úteis de trabalho
+            const mensal = valor * horas * 22;
+            box.innerHTML = `Estimativa Mensal (22 dias úteis): <strong>R$ ${mensal.toFixed(2)}</strong><br><small>Isso requer encontrar clientes dispostos a pagar esse valor por todo o tempo trabalhado.</small>`;
+            box.style.display = 'block';
+        }
+
+        // Gerador de Ideias
+        const ideias = [
+            "Gestor de Tráfego Pago para Negócios Locais",
+            "Criador de Landing Pages para Infoprodutores",
+            "Editor de Vídeos Curtos (TikTok/Reels/Shorts)",
+            "Assistente Virtual para Empreendedores Digitais",
+            "Redator de Artigos Otimizados para SEO",
+            "Agregador e Curador de Notícias Regionais",
+            "Consultor de Configuração de Domínios e Hospedagem"
+        ];
+
+        function gerarIdeia() {
+            const box = document.getElementById('resultadoIdeia');
+            const random = Math.floor(Math.random() * ideias.length);
+            box.innerHTML = `💡 <strong>${ideias[random]}</strong>`;
+            box.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
