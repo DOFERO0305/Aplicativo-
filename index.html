@@ -7,11 +7,11 @@
     <style>
         /* ==================== Variáveis e Reset ==================== */
         :root {
-            --bg-color: #0b1120; /* Fundo mais escuro e profissional */
+            --bg-color: #0b1120;
             --surface-color: #1e293b;
             --primary-color: #10b981; 
             --primary-dark: #047857;
-            --accent-color: #3b82f6; /* Azul confiança */
+            --accent-color: #3b82f6; 
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
             --border-color: #334155;
@@ -65,13 +65,8 @@
             transition: transform 0.3s ease;
         }
 
-        .nav-btn.active {
-            color: var(--primary-color);
-        }
-        
-        .nav-btn.active span.icon {
-            transform: translateY(-3px);
-        }
+        .nav-btn.active { color: var(--primary-color); }
+        .nav-btn.active span.icon { transform: translateY(-3px); }
 
         /* ==================== Layout Principal ==================== */
         main {
@@ -85,9 +80,7 @@
             animation: fadeUp 0.5s ease forwards;
         }
 
-        section.active {
-            display: block;
-        }
+        section.active { display: block; }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
@@ -105,7 +98,7 @@
             margin-bottom: 15px;
         }
 
-        /* ==================== Componentes UI e Botões Animados ==================== */
+        /* ==================== Botões ==================== */
         .btn {
             display: inline-block;
             width: 100%;
@@ -118,7 +111,6 @@
             border: none;
             border-radius: 8px;
             cursor: pointer;
-            /* Animação Profissional de Fundo */
             background-size: 200% auto;
             background-image: linear-gradient(to right, var(--primary-color) 0%, var(--primary-dark) 51%, var(--primary-color) 100%);
             transition: all 0.4s ease;
@@ -141,10 +133,9 @@
 
         .btn-outline:hover {
             background: rgba(16, 185, 129, 0.1);
-            box-shadow: none;
         }
 
-        /* Cards Profissionais */
+        /* ==================== Cards Clicáveis ==================== */
         .card {
             background-color: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -154,6 +145,7 @@
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            cursor: pointer; /* Indica que é clicável */
         }
 
         .card::before {
@@ -167,13 +159,21 @@
 
         .card:hover {
             transform: translateY(-4px);
-            border-color: #475569;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
-        .card:hover::before {
-            opacity: 1;
+        .card:hover::before { opacity: 1; }
+
+        .click-hint {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
         }
+
+        .card:hover .click-hint { text-decoration: underline; }
 
         .grid-cards {
             display: grid;
@@ -181,7 +181,6 @@
             gap: 20px;
         }
 
-        /* Tag de categoria */
         .badge {
             display: inline-block;
             background: rgba(59, 130, 246, 0.1);
@@ -193,19 +192,64 @@
             margin-bottom: 10px;
         }
 
-        /* ==================== Botão WhatsApp Flutuante Animado ==================== */
+        /* ==================== Modal (Pop-up) ==================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--bg-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover { color: #ef4444; }
+
+        .modal-content h2 { color: var(--primary-color); margin-bottom: 5px;}
+        .modal-content h4 { color: white; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;}
+        .modal-content ul { padding-left: 20px; color: var(--text-muted); margin-bottom: 15px;}
+        .modal-content li { margin-bottom: 8px; }
+
+        /* ==================== WhatsApp Animado ==================== */
         .whatsapp-btn {
             position: fixed;
-            bottom: 90px; /* Acima do menu mobile */
+            bottom: 90px;
             right: 20px;
             background-color: var(--whatsapp-color);
             color: white;
-            width: 60px;
-            height: 60px;
+            width: 60px; height: 60px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             text-decoration: none;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
             z-index: 1000;
@@ -213,16 +257,8 @@
             transition: transform 0.3s;
         }
 
-        .whatsapp-btn:hover {
-            transform: scale(1.1);
-            animation: none;
-        }
-
-        .whatsapp-btn svg {
-            width: 32px;
-            height: 32px;
-            fill: white;
-        }
+        .whatsapp-btn:hover { transform: scale(1.1); animation: none; }
+        .whatsapp-btn svg { width: 32px; height: 32px; fill: white; }
 
         @keyframes pulse-whatsapp {
             0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
@@ -230,36 +266,17 @@
             100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
 
-        /* ==================== Utilitários ==================== */
+        /* Utilitários */
         .ad-space {
-            background: #0f172a;
-            color: #64748b;
-            text-align: center;
-            padding: 25px;
-            border: 1px dashed #334155;
-            margin: 25px 0;
-            border-radius: 8px;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            background: #0f172a; color: #64748b; text-align: center;
+            padding: 25px; border: 1px dashed #334155; margin: 25px 0;
+            border-radius: 8px; font-size: 13px; text-transform: uppercase;
         }
+        .sponsor-card { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid var(--primary-color); cursor: default; }
 
-        .sponsor-card {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 1px solid var(--primary-color);
-        }
-
-        /* Desktop Media Query */
+        /* Desktop */
         @media (min-width: 768px) {
-            nav {
-                position: sticky;
-                top: 0;
-                bottom: auto;
-                border-top: none;
-                border-bottom: 1px solid var(--border-color);
-                justify-content: center;
-                gap: 50px;
-            }
+            nav { position: sticky; top: 0; bottom: auto; border-top: none; border-bottom: 1px solid var(--border-color); justify-content: center; gap: 50px; }
             body { padding-bottom: 0; padding-top: 10px; }
             .btn { width: auto; min-width: 200px; }
             .grid-cards { grid-template-columns: 1fr 1fr; }
@@ -284,130 +301,290 @@
 
     <main>
         <section id="home" class="active">
-            <div class="card" style="text-align: center; padding: 50px 20px;">
+            <div class="card sponsor-card" style="text-align: center; padding: 50px 20px;">
                 <h1 style="font-size: 2.5em; color: var(--primary-color);">Money Online Hub</h1>
                 <p style="font-size: 1.2em; color: var(--text-main); font-weight: 500;">O Método Validadado para Monetização Digital</p>
                 <p style="max-width: 600px; margin: 0 auto 25px auto;">Esqueça o dinheiro fácil. Construa ativos digitais reais, escaláveis e duradouros utilizando tecnologia, inteligência artificial e estratégias de tráfego.</p>
                 <button class="btn" onclick="navigate('formas')">Explorar Modelos de Negócio</button>
             </div>
-
-            <div class="card sponsor-card">
-                <h3>Mentoria & Treinamento Avançado</h3>
-                <p>Domine a criação de estruturas automáticas de vendas, gestão de tráfego e produção de conteúdo em larga escala.</p>
-                <a href="https://wa.me/+258849085157" target="_blank" class="btn btn-outline">Falar com Consultor</a>
-            </div>
-
-            <div class="ad-space">
-                [ Espaço Premium para Banner AdSense ]
-            </div>
+            <div class="ad-space">[ Espaço Premium para Banner AdSense ]</div>
         </section>
 
         <section id="formas">
             <h2>Modelos de Negócios Digitais</h2>
-            <p>Escolha o caminho que melhor se alinha com suas habilidades e comece a executar hoje.</p>
+            <p>Clique nos cards abaixo para descobrir como iniciar, criar e monetizar cada estratégia.</p>
 
             <h3 style="margin-top: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Conteúdo e Tráfego Orgânico</h3>
             <div class="grid-cards">
-                <div class="card">
+                <div class="card" onclick="openModal('modalBlog')">
                     <span class="badge">Ativo Digital</span>
                     <h3>Blogs Profissionais ✍️</h3>
-                    <p>Crie artigos otimizados para o Google (SEO). Rentabilize através do <strong>Google AdSense</strong>, publieditoriais e marketing de afiliados. É uma construção de longo prazo com alta renda passiva.</p>
+                    <p>Crie artigos otimizados para o Google e gere receita passiva.</p>
+                    <span class="click-hint">Aprender como criar ➜</span>
                 </div>
 
-                <div class="card">
+                <div class="card" onclick="openModal('modalSite')">
                     <span class="badge">Autoridade</span>
-                    <h3>Portais e Sites Web 🌐</h3>
-                    <p>Desenvolva agregadores de notícias, catálogos de nicho ou ferramentas online. Venda espaços publicitários diretos e crie uma marca de confiança na sua região ou nicho.</p>
+                    <h3>Sites e Portais 🌐</h3>
+                    <p>Desenvolva agregadores de notícias ou ferramentas para sua região.</p>
+                    <span class="click-hint">Aprender como criar ➜</span>
                 </div>
 
-                <div class="card">
+                <div class="card" onclick="openModal('modalRedes')">
                     <span class="badge">Audiência</span>
                     <h3>Redes Sociais 📱</h3>
-                    <p>Monetize Instagram, TikTok e YouTube construindo uma comunidade engajada. Trabalhe com patrocínios de marcas (Creators), venda de infoprodutos ou direcionamento de tráfego.</p>
+                    <p>Monetize Instagram, TikTok e YouTube construindo uma comunidade.</p>
+                    <span class="click-hint">Aprender como criar ➜</span>
                 </div>
             </div>
 
             <h3 style="margin-top: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Escala com Inteligência Artificial</h3>
             <div class="grid-cards">
-                <div class="card">
+                <div class="card" onclick="openModal('modalVideosIA')">
                     <span class="badge">Alta Demanda</span>
                     <h3>Criação de Vídeos com IA 🎬</h3>
-                    <p>Use ferramentas de IA para criar canais "Dark" (sem aparecer) no YouTube/TikTok. Crie roteiros e narrações automáticas e fature com visualizações (AdSense) e parcerias.</p>
+                    <p>Crie canais "Dark" (sem aparecer) usando narradores e imagens de IA.</p>
+                    <span class="click-hint">Ver passo a passo ➜</span>
                 </div>
 
-                <div class="card">
+                <div class="card" onclick="openModal('modalPdfIA')">
                     <span class="badge">Infoprodutos</span>
                     <h3>Criação de PDF com IA 📄</h3>
-                    <p>Estruture E-books, guias práticos, templates e apostilas rapidamente utilizando Inteligência Artificial. Cadastre na Hotmart/Kiwify e venda no piloto automático.</p>
+                    <p>Estruture E-books e guias práticos rapidamente para vender.</p>
+                    <span class="click-hint">Ver ferramentas ➜</span>
                 </div>
 
-                <div class="card">
+                <div class="card" onclick="openModal('modalTextosImg')">
                     <span class="badge">Freelance / Agência</span>
                     <h3>Criar Textos e Imagens 🎨</h3>
-                    <p>Preste serviços de Copywriting e Design para empresas. Utilize IA para acelerar a criação de posts, artigos persuasivos e imagens comerciais (Midjourney/DALL-E) em escala.</p>
+                    <p>Preste serviços de Copywriting e Design para empresas em escala.</p>
+                    <span class="click-hint">Ver onde vender ➜</span>
                 </div>
             </div>
 
-            <h3 style="margin-top: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Fotografia e Mídia</h3>
-            <div class="card">
+            <h3 style="margin-top: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Ativos Visuais</h3>
+            <div class="card" onclick="openModal('modalFotos')">
                 <span class="badge">Renda Passiva</span>
                 <h3>Venda de Fotos (Microstock) 📸</h3>
-                <p>Se você tem um bom celular ou câmera, tire fotos de paisagens, texturas, objetos do dia a dia e trabalho corporativo. Venda os direitos de uso em bancos de imagens como <strong>Shutterstock</strong> e <strong>Adobe Stock</strong>. Você recebe em dólares a cada download.</p>
+                <p>Venda os direitos de uso de suas fotos tiradas com celular ou câmera.</p>
+                <span class="click-hint">Onde e como vender ➜</span>
             </div>
-
-            <div class="ad-space">[ Anúncio Nativo - Recomendação de Ferramenta ]</div>
         </section>
 
         <section id="ferramentas">
             <h2>Ferramentas de Gestão</h2>
-            
-            <div class="card">
+            <div class="card sponsor-card">
                 <h3>🧮 Projetor de Faturamento</h3>
-                <p>Calcule o potencial de ganhos do seu serviço digital.</p>
-                <div style="margin-top: 15px;">
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Valor do Serviço/Produto (R$):</label>
-                    <input type="number" id="valorTicket" placeholder="Ex: 97" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--bg-color); border: 1px solid var(--border-color); color: white; border-radius: 6px;">
-                    
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Vendas estimadas por mês:</label>
-                    <input type="number" id="vendasMes" placeholder="Ex: 50" style="width: 100%; padding: 12px; margin-bottom: 15px; background: var(--bg-color); border: 1px solid var(--border-color); color: white; border-radius: 6px;">
-                    
-                    <button class="btn" onclick="calcularProjecao()">Calcular Receita</button>
-                    <div id="resultadoCalc" style="display: none; background: var(--bg-color); padding: 15px; margin-top: 15px; border-left: 4px solid var(--primary-color); border-radius: 4px; font-weight: 600;"></div>
-                </div>
+                <label>Valor do Serviço/Produto (R$):</label>
+                <input type="number" id="valorTicket" style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 6px;">
+                <label>Vendas estimadas por mês:</label>
+                <input type="number" id="vendasMes" style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 6px;">
+                <button class="btn" onclick="calcularProjecao()">Calcular Receita</button>
+                <div id="resultadoCalc" style="display: none; padding: 15px; margin-top: 15px; background: var(--bg-color); color: white; border-left: 4px solid var(--primary-color);"></div>
             </div>
         </section>
 
         <section id="recursos">
             <h2>Blindagem e Segurança Online</h2>
-            
-            <div class="card">
-                <h3>⚠️ Regras de Ouro do Mercado Digital</h3>
-                <ul style="list-style-position: inside; color: var(--text-muted);">
-                    <li style="margin-bottom: 12px;"><strong style="color: var(--text-main);">Se pediu dinheiro para você trabalhar, é golpe.</strong> Plataformas sérias (Workana, 99Freelas) ganham comissão sobre o que você recebe, não cobram taxa de entrada.</li>
-                    <li style="margin-bottom: 12px;"><strong style="color: var(--text-main);">O Risco de Esquemas de Pirâmide.</strong> Aplicativos que prometem "renda clicando em vídeos" ou "investimentos que rendem 10% ao dia" são insustentáveis e fraudulentos.</li>
-                    <li><strong style="color: var(--text-main);">Construa sua base.</strong> Plataformas de terceiros mudam as regras. Ter o seu próprio <strong>Site ou Blog</strong> garante que você seja dono do seu negócio e dos seus dados.</li>
-                </ul>
-            </div>
-
-            <div class="card sponsor-card" style="text-align: center;">
-                <h3>Precisa de Direcionamento?</h3>
-                <p>Clique no ícone verde do WhatsApp no canto da tela ou acesse o botão abaixo para conversarmos diretamente sobre como estruturar seu projeto.</p>
-                <a href="https://wa.me/+258849085157" target="_blank" class="btn">Chamar no WhatsApp</a>
+            <div class="card sponsor-card">
+                <h3>⚠️ Regras de Ouro</h3>
+                <p>1. Se pediu dinheiro para você trabalhar, é golpe.</p>
+                <p>2. Fuja de promessas de dinheiro clicando em vídeos.</p>
+                <p>3. Construa seu próprio domínio para não depender apenas das redes sociais.</p>
             </div>
         </section>
 
     </main>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeOnOutside(event)">
+        <div class="modal-content" id="modalContent">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody">
+                </div>
+        </div>
+    </div>
 
     <script>
         // Navegação SPA
         function navigate(sectionId) {
             document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            
             document.getElementById(sectionId).classList.add('active');
             event.currentTarget.classList.add('active');
-            
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Dados para os Modais
+        const modalData = {
+            modalBlog: `
+                <h2>Blogs Profissionais ✍️</h2>
+                <p>Um blog é um site estruturado focado em conteúdo escrito (artigos). Ele serve para responder dúvidas das pessoas no Google.</p>
+                <h4>Onde criar?</h4>
+                <ul>
+                    <li><strong>Domínio e Hospedagem:</strong> Hostinger, HostGator ou GitHub Pages (para devs).</li>
+                    <li><strong>Plataforma:</strong> WordPress.org é o padrão ouro. Para iniciar sem custos, use o Blogger ou Medium.</li>
+                </ul>
+                <h4>Como começar?</h4>
+                <ul>
+                    <li>1. Escolha um nicho específico (ex: finanças, tecnologia, saúde).</li>
+                    <li>2. Configure seu site e escolha um tema limpo.</li>
+                    <li>3. Aprenda <strong>SEO (Search Engine Optimization)</strong> para que seus textos apareçam na primeira página do Google.</li>
+                </ul>
+                <h4>Formas de Monetizar 💰</h4>
+                <ul>
+                    <li><strong>Google AdSense:</strong> Receba em dólares por exibir anúncios.</li>
+                    <li><strong>Marketing de Afiliados:</strong> Insira links da Hotmart, Amazon, etc.</li>
+                    <li><strong>Publieditoriais:</strong> Marcas pagam para você escrever sobre elas.</li>
+                </ul>
+            `,
+            modalSite: `
+                <h2>Sites e Portais 🌐</h2>
+                <p>Portais de notícias, agregadores ou catálogos de serviços. Diferente do blog, foca em volume de informação ou ferramentas diretas para a comunidade (ex: notícias regionais).</p>
+                <h4>Onde criar?</h4>
+                <ul>
+                    <li>WordPress (ótimo para notícias).</li>
+                    <li>Desenvolvimento próprio (HTML/JS) hospedado no GitHub Pages gratuitamente.</li>
+                </ul>
+                <h4>Como começar?</h4>
+                <ul>
+                    <li>1. Defina o público (Ex: Moradores da sua cidade/distrito).</li>
+                    <li>2. Configure categorias (Economia, Empregos, Esportes).</li>
+                    <li>3. Busque fontes confiáveis (via RSS) ou crie conteúdo original focado na região.</li>
+                </ul>
+                <h4>Formas de Monetizar 💰</h4>
+                <ul>
+                    <li>Venda direta de banners para comércios locais (muito lucrativo).</li>
+                    <li>Google AdSense.</li>
+                    <li>Geração de leads (contatos) para prestadores de serviço.</li>
+                </ul>
+            `,
+            modalRedes: `
+                <h2>Redes Sociais 📱</h2>
+                <p>Criação de audiência focada em entretenimento ou educação em plataformas de alto engajamento.</p>
+                <h4>Onde focar?</h4>
+                <ul>
+                    <li><strong>TikTok / Reels / Shorts:</strong> Alto alcance orgânico inicial. Bom para atrair pessoas novas.</li>
+                    <li><strong>YouTube:</strong> O melhor para vídeos longos e monetização em dólar.</li>
+                    <li><strong>Instagram:</strong> Excelente para construir relacionamento e vender.</li>
+                </ul>
+                <h4>Como começar?</h4>
+                <ul>
+                    <li>1. Otimize seu perfil/canal com uma proposta clara.</li>
+                    <li>2. Poste consistemente (vídeos curtos diariamente, vídeos longos semanalmente).</li>
+                    <li>3. Foque em reter a atenção nos primeiros 3 segundos.</li>
+                </ul>
+                <h4>Formas de Monetizar 💰</h4>
+                <ul>
+                    <li>Programa de parcerias das plataformas (AdSense).</li>
+                    <li>Venda de mentorias e infoprodutos.</li>
+                    <li>Fechamento de publicidade (Sponsorships).</li>
+                </ul>
+            `,
+            modalVideosIA: `
+                <h2>Criação de Vídeos com IA (Canais Dark) 🎬</h2>
+                <p>Canais onde você não mostra o rosto. Você produz conteúdo de curiosidades, histórias ou resumos utilizando apenas Inteligência Artificial.</p>
+                <h4>Ferramentas Principais</h4>
+                <ul>
+                    <li><strong>Roteiro:</strong> ChatGPT, Gemini, Claude.</li>
+                    <li><strong>Narração (Voz):</strong> ElevenLabs, CapCut.</li>
+                    <li><strong>Imagens/Fundo:</strong> Leonardo.ai, Midjourney ou bancos de vídeos gratuitos (Pexels).</li>
+                    <li><strong>Edição:</strong> CapCut (Criação rápida de legendas animadas).</li>
+                </ul>
+                <h4>Como começar?</h4>
+                <ul>
+                    <li>1. Peça para a IA: "Crie um roteiro de 1 minuto sobre mistérios do universo".</li>
+                    <li>2. Gere o áudio na voz de um narrador.</li>
+                    <li>3. Junte imagens e áudio no CapCut e coloque legendas dinâmicas.</li>
+                </ul>
+                <h4>Formas de Monetizar 💰</h4>
+                <ul>
+                    <li>Monetização direta por visualizações no YouTube e TikTok.</li>
+                    <li>Venda de produtos afiliados na descrição do vídeo.</li>
+                </ul>
+            `,
+            modalPdfIA: `
+                <h2>Criação de PDF com IA (Infoprodutos) 📄</h2>
+                <p>Consiste em empacotar conhecimento (guias práticos, receitas, planilhas) em formato digital e vendê-lo online.</p>
+                <h4>Ferramentas Principais</h4>
+                <ul>
+                    <li><strong>Conteúdo:</strong> ChatGPT (para estruturar capítulos e escrever rascunhos).</li>
+                    <li><strong>Design:</strong> Canva (Use templates gratuitos de e-book).</li>
+                </ul>
+                <h4>Como começar?</h4>
+                <ul>
+                    <li>1. Encontre uma dor do público (Ex: "Como organizar as finanças", "Receitas para emagrecer").</li>
+                    <li>2. Gere o texto completo e revise humanizando o conteúdo.</li>
+                    <li>3. Diagrame no Canva e baixe como PDF.</li>
+                </ul>
+                <h4>Onde e Como Vender 💰</h4>
+                <ul>
+                    <li>Cadastre o produto gratuitamente na <strong>Hotmart, Eduzz, Kiwify ou Monetizze</strong>.</li>
+                    <li>Crie um perfil no Instagram/TikTok para falar do problema e venda o PDF como solução.</li>
+                </ul>
+            `,
+            modalTextosImg: `
+                <h2>Criar Textos e Imagens (Freelance com IA) 🎨</h2>
+                <p>Muitas empresas precisam de posts para Instagram, textos para sites e anúncios, mas não sabem usar a IA. Você será a "Agência" de uma pessoa só.</p>
+                <h4>Onde criar e Ferramentas</h4>
+                <ul>
+                    <li><strong>Copywriting (Textos):</strong> Use o ChatGPT para criar textos persuasivos.</li>
+                    <li><strong>Imagens:</strong> Canva, DALL-E 3, Midjourney.</li>
+                </ul>
+                <h4>Como começar?</h4>
+                <ul>
+                    <li>1. Crie um portfólio no Canva mostrando "Antes e Depois" de textos/imagens de empresas reais.</li>
+                    <li>2. Chame empresas (Clínicas, Lojas, Restaurantes) no Instagram ou WhatsApp oferecendo gerenciar as artes.</li>
+                </ul>
+                <h4>Onde vender? 💰</h4>
+                <ul>
+                    <li><strong>Plataformas:</strong> Workana, Fiverr, Upwork (para clientes globais).</li>
+                    <li><strong>Direto:</strong> Prospecção ativa de pequenos negócios na sua região.</li>
+                </ul>
+            `,
+            modalFotos: `
+                <h2>Venda de Fotos (Microstock) 📸</h2>
+                <p>Vender os direitos de uso das suas fotos. Agências, sites e jornais compram essas fotos para ilustrar seus materiais.</p>
+                <h4>Onde vender?</h4>
+                <ul>
+                    <li>Shutterstock Contributor</li>
+                    <li>Adobe Stock</li>
+                    <li>Getty Images / iStock</li>
+                </ul>
+                <h4>O que tirar foto?</h4>
+                <ul>
+                    <li>Não tire fotos de pôr do sol ou flores (o mercado está saturado).</li>
+                    <li>Foque em: Pessoas trabalhando, tecnologia, culinária local autêntica, texturas (madeira, cimento) e conceitos (dinheiro, reuniões).</li>
+                </ul>
+                <h4>Como funciona a Monetização 💰</h4>
+                <ul>
+                    <li>Você envia as fotos. A plataforma aprova.</li>
+                    <li>Cada vez que um assinante do site baixar sua foto, você ganha alguns centavos de dólar. O ganho está no volume e em ter milhares de fotos no portfólio.</li>
+                </ul>
+            `
+        };
+
+        // Funções do Modal
+        function openModal(modalId) {
+            const overlay = document.getElementById('modalOverlay');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Injeta o HTML correspondente
+            modalBody.innerHTML = modalData[modalId];
+            
+            // Exibe o modal
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Impede o scroll do fundo
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Retorna o scroll
+        }
+
+        function closeOnOutside(event) {
+            if (event.target === document.getElementById('modalOverlay')) {
+                closeModal();
+            }
         }
 
         // Calculadora de Projeção
@@ -417,13 +594,13 @@
             const box = document.getElementById('resultadoCalc');
 
             if (isNaN(ticket) || isNaN(vendas)) {
-                box.innerHTML = "⚠️ Por favor, preencha os dois campos com números válidos.";
+                box.innerHTML = "⚠️ Preencha com números válidos.";
                 box.style.display = 'block';
                 return;
             }
 
             const faturamento = ticket * vendas;
-            box.innerHTML = `Faturamento Bruto Estimado: <span style="color: var(--primary-color); font-size: 1.2em;">R$ ${faturamento.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</span> / mês`;
+            box.innerHTML = `Receita Bruta Estimada: <strong style="font-size: 1.2em;">R$ ${faturamento.toFixed(2)}</strong> / mês`;
             box.style.display = 'block';
         }
     </script>
